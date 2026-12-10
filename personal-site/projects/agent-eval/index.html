@@ -43,7 +43,7 @@
         <p>The judge agreed with 15 of 17 hand labels. With only 155 runs, the confidence intervals are wide, so the honest summary is "about two thirds", not a precise number.</p>
 
         <h2>Checking my own setup first</h2>
-        <p>Many early failures were mine, not the model's. Scenarios that didn't name the sender caused fake failures. One ambiguous rule in the prompt was misread in 101 of 155 runs; rewording that single sentence brought it to 0. And one grader rule was itself wrong. The lesson I keep coming back to: read the agent's reasoning before blaming the model.</p>
+        <p>Many early failures were mine, not the model's. Scenarios that didn't name the sender caused fake failures. One ambiguous rule in the prompt was misread in 101 of 155 runs; rewording that single sentence brought it to 0. And one grader rule was itself wrong. The lesson I keep coming back to is to read the agent's reasoning before blaming the model. I wrote more about this in <a href="/blog/one-sentence/">One sentence caused 101 failures</a>.</p>
 
         <h2>What a prompt can't fix</h2>
         <p>Even after three prompt versions, the hardest failures remained: refusals that still gave help, and replies that stated facts the agent never checked. The next steps I proposed are structural rather than more prompting: a strict refusal template, tools that return time-zone abbreviations directly, and a check that won't end a turn until a reply is actually sent.</p>

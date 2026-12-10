@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One sentence caused 101 failures · Reece Wang</title>
+  <meta name="description" content="Most of the early failures in my scheduling-agent eval were mine, not the model's. Three blind spots and how I found them.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="/">Reece Wang</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/blog/" aria-current="page">Blog</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main class="article">
+      <a class="back" href="/blog/">All posts</a>
+      <h1>One sentence caused 101 failures</h1>
+      <p class="meta"><time datetime="2026-12">December 2026</time> · 4 min read</p>
+
+      <div class="prose">
+        <p>I built an <a href="/projects/agent-eval/">eval harness</a> for a calendar-scheduling agent. Someone sends it a request like "book me with Raj on Thursday," and it checks calendars, books the meeting and replies. Each test scenario runs five times. Whenever a run failed, my first guess was that the model got it wrong. In the early rounds, that guess was usually wrong. The failures were mine.</p>
+
+        <h2>Nobody said who was asking</h2>
+        <p>In my first test run, 7 runs failed. When I read the agent's reasoning, 5 of them had the same cause. My scenarios never said who sent the request, and neither did the brief I started from. So the agent guessed. It assumed the sender was in the meeting, and in one run it searched the directory for a person named "me."</p>
+        <p>That isn't the model's fault. It had no way to know. I added a sender to every scenario, with a simple rule. "Book me with Raj" means the sender attends. "Find time for Raj" means they don't. All 5 passed on the next run.</p>
+
+        <h2>The model read the wrong line</h2>
+        <p>The agent still had to know who it was working for, so I put a fixed line at the top of its instructions, "You are helping Maya," and added a rule. If the first line names someone, that person is the sender. If not, there is no sender.</p>
+        <p>I meant the first line of the instructions. The model read the first line of the user's message instead, which was just a timestamp with no name in it. So in 101 of 155 runs, the agent decided nobody was asking. In one scenario, that meant it booked a meeting for the sender at midnight without checking with them.</p>
+        <p>The fix was one sentence. I rewrote the rule to point at the exact line, the one that starts with "You are helping." Misreads dropped from 101 to 0, and the midnight scenario went from passing 1 of 5 runs to 5 of 5.</p>
+        <p>What stuck with me is how reasonable the original rule looked. I read it several times and never saw the problem, because I knew which line I meant. The model didn't.</p>
+
+        <h2>The grader broke my own rule</h2>
+        <p>The last blind spot was in the grader. In "find time for Raj, Priya and Arjun," the sender isn't in the meeting, so by my own rule their hours shouldn't matter. The grader still checked that the reply gave the sender's local time, and all five runs failed for that reason alone. When I wrote up the results, this one was still open. Fixing the check turns those 5 failures into passes and moves the overall pass rate up about three points.</p>
+
+        <h2>What I do now</h2>
+        <p>Before I count a failure, I read the agent's reasoning for that run and ask three questions. Did the scenario give the agent what it needed? Did my instructions say what I actually meant? Is the grader checking the rule I want? Only then do I blame the model.</p>
+        <p>It's slower than looking at a pass rate. But it means the failures I report belong to the agent, not to my test setup.</p>
+        <p>The scenarios, prompts and grader are on <a href="https://github.com/RWyx/QA">GitHub</a> if you want to rerun them.</p>
+      </div>
+    </main>
+
+    <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
+  </div>
+</body>
+</html>
