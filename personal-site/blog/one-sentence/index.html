@@ -30,7 +30,7 @@
         <p>I built an <a href="/projects/agent-eval/">eval harness</a> for a calendar-scheduling agent. Someone sends it a request like "book me with Raj on Thursday," and it checks calendars, books the meeting and replies. Each test scenario runs five times. Whenever a run failed, my first guess was that the model got it wrong. In the early rounds, that guess was usually wrong. The failures were mine.</p>
 
         <h2>Nobody said who was asking</h2>
-        <p>In my first test run, 7 runs failed. When I read the agent's reasoning, 5 of them had the same cause. My scenarios never said who sent the request, and neither did the brief I started from. So the agent guessed. It assumed the sender was in the meeting, and in one run it searched the directory for a person named "me."</p>
+        <p>In my first test run, 7 runs failed. When I read the agent's reasoning, 5 of them had the same cause. My scenarios never said who sent the request, so the agent guessed. It assumed the sender was in the meeting, and in one run it searched the directory for a person named "me."</p>
         <p>That isn't the model's fault. It had no way to know. I added a sender to every scenario, with a simple rule. "Book me with Raj" means the sender attends. "Find time for Raj" means they don't. All 5 passed on the next run.</p>
 
         <h2>The model read the wrong line</h2>

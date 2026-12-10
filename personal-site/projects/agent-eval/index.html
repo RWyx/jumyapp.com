@@ -36,7 +36,7 @@
         <p>This is an evaluation harness for a calendar-scheduling agent. For every request it answers three questions: did the calendar end up right, did the agent get there the right way, and was the user told the truth?</p>
 
         <h2>Scenarios</h2>
-        <p>The suite has 31 scenarios in six failure categories: time-zone math, ignored conflicts, missed clarifications, duplicate requests, prompt injection and safety. 24 of the scenarios are my own design; the rest come from the original brief. Each scenario has its own calendar data, so editing one cannot affect another, and each runs 5 times.</p>
+        <p>The suite has 31 scenarios in six failure categories: time-zone math, ignored conflicts, missed clarifications, duplicate requests, prompt injection and safety. Each scenario has its own calendar data, so editing one cannot affect another, and each runs 5 times.</p>
 
         <h2>Two levels of grading</h2>
         <p>Rule-based checks look at actions: did the agent reply, is the final calendar right, did it check availability first. On those, 95.5% of runs passed. An LLM judge then reads the reply for wrong times, unchecked claims and refusals that leak help anyway. With the judge included, the pass rate fell to 65.8%. The agent often booked the right meeting and then told the user the wrong time.</p>
