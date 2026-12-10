@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does a stronger planner make a coding agent better? · Reece Wang</title>
+  <meta name="description" content="A planner–implementer experiment on 18 SWE-bench Pro tasks, 108 runs, and what the runs that never reached grading taught me.">
+  <meta property="og:title" content="Does a stronger planner make a coding agent better? What 108 runs taught me">
+  <meta property="og:description" content="Luna working alone matched the Sol-based setups at roughly a quarter of the cost.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="../">Reece Wang</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#about">About</a>
+        <a href="../#projects">Projects</a>
+        <a href="../#writing">Writing</a>
+        <a href="../resume.pdf">Resume</a>
+      </nav>
+    </header>
+
+    <main class="article">
+      <a class="back" href="../#writing">All writing</a>
+      <h1>Does a stronger planner make a coding agent better? What 108 runs taught me</h1>
+      <p class="meta"><time datetime="2026-12">December 2026</time> · 5 min read</p>
+
+      <div class="prose">
+        <p>In a data science class at UC San Diego, my group proposed a question we never got to test: if a cheaper AI model needs more rounds of revision, does it end up costing more than an expensive one? The proposal ended with the quarter, but the question stayed with me. So I asked Professor Kyle Shannon if he would advise me on turning it into a real experiment, and he agreed to check in with me as I designed and ran it.</p>
+
+        <h2>The setup</h2>
+        <p>A popular idea in AI coding agents is to split the work. A stronger, more expensive model plans, and a cheaper model implements. I wanted to know whether that split actually pays off. I compared single-model setups, where GPT-5.6 Sol or GPT-5.6 Luna handled the whole task alone, against dual-model setups that paired the two as planner and implementer. For the dual-model setups, I wrote handoff protocols so the planner and implementer could pass tasks and progress between separate sessions.</p>
+        <p>I ran every setup on 18 software engineering tasks from SWE-bench Pro, 108 runs in total. Each result was graded by executing the code in Docker, not by comparing diffs. Beyond pass or fail, I tracked fail-to-pass accuracy, pass-to-pass regression, cost, runtime and rework.</p>
+
+        <h2>The result</h2>
+        <p>The assumption did not hold. Luna working alone matched the success of the Sol-based setups at roughly a quarter of the cost, and it had the shortest runtime of any setup.</p>
+        <!-- TODO: add a results table or chart here (success rate, mean cost, mean runtime per setup) using the real numbers from your run logs. -->
+
+        <h2>The part I didn't expect</h2>
+        <p>The hardest decisions came after the runs finished. Before grading, I audited every run's artifacts. 41 of the 108 runs failed that audit, and 9 more returned grader errors. How I handled those runs could quietly change the comparison. I kept them in the full record, excluded them from accuracy calculations, and logged reruns as separate replicates instead of overwriting the originals.</p>
+
+        <h2>Limits</h2>
+        <p>This is a small study. With 18 tasks and two models, the results show what happened in this setting, not a general rule. A different task mix, newer models or a different handoff protocol could change the picture. I'm sharing it because the question matters to anyone choosing models on a budget, and because data-handling decisions like these are often invisible in published comparisons.</p>
+
+        <h2>Takeaways</h2>
+        <ol>
+          <li>Don't assume a more expensive planner improves an agent. Test it on your own tasks.</li>
+          <li>Measure cost and runtime alongside success rate. A tie on accuracy can hide a large difference in cost.</li>
+          <li>Decide how to handle failed or broken runs before you look at the results, and report those decisions.</li>
+        </ol>
+        <p>If you've run a similar comparison, I'd like to hear what you found. You can reach me through <a href="https://github.com/RWyx">GitHub</a>.</p>
+
+        <p class="thanks">Thanks to Professor Kyle Shannon for his advice throughout this project.</p>
+      </div>
+    </main>
+
+    <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
+  </div>
+</body>
+</html>

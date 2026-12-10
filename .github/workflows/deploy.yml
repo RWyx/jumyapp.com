@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Temporary: jumyapp.com serves Reece's personal site from personal-site/.
+# The Jumy landing page source is unchanged in this repo (and tagged jumy-landing-v1).
+# To switch back, restore the npm ci / npm run build steps and set path: dist.
+
 on:
   push:
     branches: [main]
@@ -19,16 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: personal-site
 
   deploy:
     needs: build
