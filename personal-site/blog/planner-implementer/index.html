@@ -27,10 +27,10 @@
       <p class="meta"><time datetime="2026-12">December 2026</time> · 5 min read</p>
 
       <div class="prose">
-        <p>In a data science class at UC San Diego, my group proposed a question we never got to test: if a cheaper AI model needs more rounds of revision, does it end up costing more than an expensive one? The proposal ended with the quarter, but the question stayed with me. So I asked Professor Kyle Shannon if he would advise me on turning it into a real experiment, and he agreed to check in with me as I designed and ran it.</p>
+        <p>After taking a data science class at UC San Diego, I kept thinking about a claim I'd seen all over the internet. AI coding agents supposedly work best when a stronger model plans and a cheaper model writes the code. That didn't match my experience. When I split my own coding work between two AI sessions, the handoffs often broke down, and each session spent extra time reading the other's instructions. But that was just my experience, not evidence. So I asked Professor Kyle Shannon if he would advise me on turning the question into a real experiment, and he agreed to check in with me as I designed and ran it.</p>
 
         <h2>The setup</h2>
-        <p>A popular idea in AI coding agents is to split the work. A stronger, more expensive model plans, and a cheaper model implements. I wanted to know whether that split actually pays off. I compared single-model setups, where GPT-5.6 Sol or GPT-5.6 Luna handled the whole task alone, against dual-model setups that paired the two as planner and implementer. For the dual-model setups, I wrote handoff protocols so the planner and implementer could pass tasks and progress between separate sessions.</p>
+        <p>I wanted to know whether splitting the work actually pays off. I compared single-model setups, where GPT-5.6 Sol or GPT-5.6 Luna handled the whole task alone, against dual-model setups that paired the two as planner and implementer. For the dual-model setups, I wrote handoff protocols so the planner and implementer could pass tasks and progress between separate sessions.</p>
         <p>I ran every setup on 18 software engineering tasks from SWE-bench Pro, 108 runs in total. Each result was graded by executing the code in Docker, not by comparing diffs. Beyond pass or fail, I tracked fail-to-pass accuracy, pass-to-pass regression, cost, runtime and rework.</p>
 
         <h2>The result</h2>
