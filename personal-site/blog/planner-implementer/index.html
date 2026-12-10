@@ -39,6 +39,17 @@
 
         <h2>The part I didn't expect</h2>
         <p>The hardest decisions came after the runs finished. Before grading, I audited every run's artifacts. 41 of the 108 runs failed that audit, and 9 more returned grader errors. How I handled those runs could quietly change the comparison. I kept them in the full record, excluded them from accuracy calculations, and logged reruns as separate replicates instead of overwriting the originals.</p>
+        <figure class="runs" aria-label="108 runs: 58 graded, 41 failed the pre-grading audit, 9 grader errors">
+            <div class="runs-grid" data-runs role="img" aria-label="108 squares: 58 graded runs, 41 runs that failed the pre-grading audit, 9 runs with grader errors"></div>
+            <figcaption>
+              Every run from the experiment. Only 58 of 108 made it to grading.
+              <div class="legend">
+                <span><i style="background:var(--pass)"></i>58 graded</span>
+                <span><i style="background:var(--fail)"></i>41 failed audit</span>
+                <span><i style="background:var(--muted)"></i>9 grader errors</span>
+              </div>
+            </figcaption>
+          </figure>
 
         <h2>Limits</h2>
         <p>This is a small study. With 18 tasks and two models, the results show what happened in this setting, not a general rule. A different task mix, newer models or a different handoff protocol could change the picture. I'm sharing it because the question matters to anyone choosing models on a budget, and because data-handling decisions like these are often invisible in published comparisons.</p>
@@ -57,5 +68,30 @@
 
     <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
   </div>
+  <script>
+    (function () {
+      document.querySelectorAll('[data-runs]').forEach(function (grid) {
+      var counts = [['pass', 58], ['act', 41], ['err', 9]];
+      var cells = [];
+      counts.forEach(function (c) {
+        for (var i = 0; i < c[1]; i++) {
+          var d = document.createElement('div');
+          d.className = 'cell';
+          d.dataset.kind = c[0];
+          grid.appendChild(d);
+          cells.push(d);
+        }
+      });
+      function paint(d) {
+        if (d.dataset.kind === 'pass') d.classList.add('pass');
+        else if (d.dataset.kind === 'act') d.classList.add('act');
+        else d.style.background = 'var(--muted)';
+      }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { cells.forEach(paint); return; }
+      cells.forEach(function (d, i) { setTimeout(function () { paint(d); }, 200 + i * 12); });
+      });
+    })();
+  </script>
 </body>
 </html>

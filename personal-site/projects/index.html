@@ -32,17 +32,55 @@
           <ul class="tags small"><li>python</li><li>llm-as-judge</li><li>agent-evaluation</li></ul>
           <span class="go">View project</span>
         </a>
-        <a class="proj-card" href="/blog/planner-implementer/">
+        <a class="proj-card with-figure" href="/blog/planner-implementer/">
+          <div>
           <span class="meta"><b>Research</b> · Summer 2026</span>
           <h2>Planner–implementer coding agents</h2>
           <p>Does a stronger planner help a cheaper coding model? I ran 108 tests on SWE-bench Pro to find out. It didn't. The cheaper model alone did just as well at about a quarter of the cost.</p>
           <ul class="tags small"><li>swe-bench-pro</li><li>docker</li><li>experiment-design</li></ul>
           <span class="go">View project</span>
+          </div>
+          <figure class="runs" aria-label="108 runs: 58 graded, 41 failed the pre-grading audit, 9 grader errors">
+            <div class="runs-grid" data-runs role="img" aria-label="108 squares: 58 graded runs, 41 runs that failed the pre-grading audit, 9 runs with grader errors"></div>
+            <figcaption>
+              Every run from the experiment. Only 58 of 108 made it to grading, and how I handled the other 50 shaped the result.
+              <div class="legend">
+                <span><i style="background:var(--pass)"></i>58 graded</span>
+                <span><i style="background:var(--fail)"></i>41 failed audit</span>
+                <span><i style="background:var(--muted)"></i>9 grader errors</span>
+              </div>
+            </figcaption>
+          </figure>
         </a>
       </div>
     </main>
 
     <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
   </div>
+  <script>
+    (function () {
+      document.querySelectorAll('[data-runs]').forEach(function (grid) {
+      var counts = [['pass', 58], ['act', 41], ['err', 9]];
+      var cells = [];
+      counts.forEach(function (c) {
+        for (var i = 0; i < c[1]; i++) {
+          var d = document.createElement('div');
+          d.className = 'cell';
+          d.dataset.kind = c[0];
+          grid.appendChild(d);
+          cells.push(d);
+        }
+      });
+      function paint(d) {
+        if (d.dataset.kind === 'pass') d.classList.add('pass');
+        else if (d.dataset.kind === 'act') d.classList.add('act');
+        else d.style.background = 'var(--muted)';
+      }
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { cells.forEach(paint); return; }
+      cells.forEach(function (d, i) { setTimeout(function () { paint(d); }, 200 + i * 12); });
+      });
+    })();
+  </script>
 </body>
 </html>

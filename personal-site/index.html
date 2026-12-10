@@ -21,7 +21,7 @@
       </nav>
     </header>
 
-    <main class="home">
+    <main class="home single">
       <div>
         <h1>Hi, I'm Reece.</h1>
         <p>I'm a math and CS student at UC San Diego. I like checking whether AI agents actually did what they said they did. More <a href="/about/">about me</a>.</p>
@@ -34,46 +34,9 @@
           <a href="/resume.pdf">Resume</a>
         </div>
       </div>
-
-      <figure class="runs" aria-labelledby="runs-cap">
-        <div class="runs-grid" id="runs-grid" role="img" aria-label="108 squares: 58 graded runs, 41 runs that failed the pre-grading audit, 9 runs with grader errors"></div>
-        <figcaption id="runs-cap">
-          Every run from my <a href="/blog/planner-implementer/">planner–implementer experiment</a>. Only 58 of 108 made it to grading, and how I handled the other 50 shaped the result.
-          <div class="legend">
-            <span><i style="background:var(--pass)"></i>58 graded</span>
-            <span><i style="background:var(--fail)"></i>41 failed audit</span>
-            <span><i style="background:var(--muted)"></i>9 grader errors</span>
-          </div>
-        </figcaption>
-      </figure>
     </main>
 
     <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
   </div>
-  <script>
-    (function () {
-      var grid = document.getElementById('runs-grid');
-      if (!grid) return;
-      var counts = [['pass', 58], ['act', 41], ['err', 9]];
-      var cells = [];
-      counts.forEach(function (c) {
-        for (var i = 0; i < c[1]; i++) {
-          var d = document.createElement('div');
-          d.className = 'cell';
-          d.dataset.kind = c[0];
-          grid.appendChild(d);
-          cells.push(d);
-        }
-      });
-      function paint(d) {
-        if (d.dataset.kind === 'pass') d.classList.add('pass');
-        else if (d.dataset.kind === 'act') d.classList.add('act');
-        else d.style.background = 'var(--muted)';
-      }
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce) { cells.forEach(paint); return; }
-      cells.forEach(function (d, i) { setTimeout(function () { paint(d); }, 200 + i * 12); });
-    })();
-  </script>
 </body>
 </html>

@@ -204,3 +204,13 @@ figure.runs { margin: 0; }
 /* Project detail */
 .stat-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 8px 0 28px; font-family: var(--body); }
 .stat-row .result { margin: 0; }
+
+/* Run grid inside projects and posts */
+.home.single { grid-template-columns: 1fr; max-width: 720px; }
+.proj-card.with-figure { grid-template-columns: 1fr; gap: 20px; }
+.proj-card.with-figure > div { display: grid; gap: 6px; align-content: start; }
+@media (min-width: 880px) { .proj-card.with-figure { grid-template-columns: 1.2fr 0.8fr; align-items: start; } }
+.proj-card .runs { padding: 16px; background: var(--paper); }
+.proj-card .runs-grid { gap: 4px; }
+.prose figure.runs { margin: 4px 0 28px; font-family: var(--body); }
+.prose .runs figcaption { font-size: 14px; }
