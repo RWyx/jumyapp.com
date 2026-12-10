@@ -164,3 +164,43 @@ figure.runs { margin: 0; }
   .nav { gap: 16px; }
   .hero { padding-top: 28px; }
 }
+
+/* Multi-page structure */
+.nav a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+.page { padding: 40px 0 72px; }
+.page > h1 { font-size: clamp(32px, 4.6vw, 44px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 10px; }
+.page > .intro { color: var(--muted); font-size: 18px; margin: 0 0 40px; max-width: 60ch; }
+
+.home { display: grid; gap: 40px; grid-template-columns: 1fr; padding: 48px 0 80px; align-items: start; }
+@media (min-width: 880px) { .home { grid-template-columns: 1.15fr 0.85fr; padding-top: 72px; } }
+.home h1 { font-size: clamp(34px, 5vw, 52px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 24px; max-width: 15ch; }
+.home p { margin: 0 0 18px; max-width: 58ch; font-size: 18px; }
+.socials { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 28px; font-weight: 600; }
+
+.tagline { list-style: none; margin: 0 0 20px; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+.tagline li { font-size: 14px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+
+/* Project list */
+.proj-list { display: grid; gap: 16px; }
+.proj-card { display: grid; gap: 6px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: inherit; }
+.proj-card:hover { border-color: var(--accent); }
+.proj-card .meta { font-size: 14px; color: var(--muted); }
+.proj-card .meta b { color: var(--accent); font-weight: 600; }
+.proj-card h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; color: var(--ink); }
+.proj-card p { margin: 4px 0 6px; max-width: 66ch; }
+.proj-card .go { font-weight: 600; color: var(--accent); font-size: 15px; }
+.tags.small { margin: 4px 0 6px; }
+
+/* Post list */
+.post-list .post-link:first-child { padding-top: 0; }
+
+/* About */
+.about-page h2 { font-size: 22px; letter-spacing: -0.01em; margin: 40px 0 12px; }
+.about-page ul.plain { margin: 0; padding-left: 1.2em; }
+.about-page ul.plain li { margin-bottom: 8px; max-width: 64ch; }
+.about-page ul.plain li span { color: var(--muted); }
+.about-page p { max-width: 64ch; }
+
+/* Project detail */
+.stat-row { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 8px 0 28px; font-family: var(--body); }
+.stat-row .result { margin: 0; }

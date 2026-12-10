@@ -3,125 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Reece Wang · AI agent evaluation</title>
+  <title>Reece Wang</title>
   <meta name="description" content="Reece Wang is a Math–Computer Science student at UC San Diego who builds evaluation harnesses for LLM agents.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <div class="wrap">
     <header class="site-head">
       <a class="brand" href="/">Reece Wang</a>
       <nav class="nav" aria-label="Main">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#writing">Writing</a>
-        <a href="resume.pdf">Resume</a>
+        <a href="/blog/">Blog</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
       </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div>
-          <h1>I check whether AI agents did what they say they did.</h1>
-          <p class="lede">I'm a Math–Computer Science student at UC San Diego, graduating in June 2027. I build evaluation harnesses for LLM agents and write up what the results can and can't support.</p>
-          <div class="actions">
-            <a class="btn primary" href="posts/planner-implementer.html">Read the latest write-up</a>
-            <a class="btn" href="resume.pdf">Download resume</a>
-          </div>
+    <main class="home">
+      <div>
+        <h1>Hi, I'm Reece.</h1>
+        <p>I'm a Math–Computer Science student at UC San Diego, graduating in June 2027. Most of what I build asks one question: when an AI agent reports success, how much of that can we trust? More about me on the <a href="/about/">About</a> page.</p>
+        <p>Lately I've been testing coding agents on SWE-bench Pro and building evaluation harnesses that check not just what an agent did, but what it told the user. I write up what I find, including the parts that didn't work, on the <a href="/blog/">blog</a>.</p>
+        <p>I'm looking for summer 2027 internships in AI engineering and agent evaluation. If that sounds like your team, I'd like to hear from you.</p>
+        <div class="socials">
+          <!-- Add your email: <a href="mailto:you@example.com">Email</a> -->
+          <!-- Add LinkedIn: <a href="https://www.linkedin.com/in/your-handle">LinkedIn</a> -->
+          <a href="https://github.com/RWyx">GitHub</a>
+          <a href="/resume.pdf">Resume</a>
         </div>
+      </div>
 
-        <figure class="runs" aria-labelledby="runs-cap">
-          <div class="runs-grid" id="runs-grid" role="img" aria-label="108 squares: 58 graded runs, 41 runs that failed the pre-grading audit, 9 runs with grader errors"></div>
-          <figcaption id="runs-cap">
-            Every run from my planner–implementer experiment. Only 58 of 108 made it to grading, and how I handled the other 50 shaped the result.
-            <div class="legend">
-              <span><i style="background:var(--pass)"></i>58 graded</span>
-              <span><i style="background:var(--fail)"></i>41 failed audit</span>
-              <span><i style="background:var(--muted)"></i>9 grader errors</span>
-            </div>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="block" id="about">
-        <h2>About</h2>
-        <div class="about">
-          <div>
-            <p>I started college as an economics major. As a research assistant in UC Riverside's Behavioral Economics and Decision-making Lab, I rated over 100 workplace emails for how sincere they sounded, and a PhD student used those ratings in an NLP project. That was my first look at a model learning a human judgment, and it moved me to mathematics and then to UC San Diego's Math–CS program.</p>
-            <p>Most of my projects now ask the same question: when an AI system reports success, how much of that can we trust? I like small, careful experiments, honest limits, and results anyone can rerun.</p>
-            <p>I'm looking for summer 2027 internships in AI engineering, LLM evaluation, and agent quality.</p>
+      <figure class="runs" aria-labelledby="runs-cap">
+        <div class="runs-grid" id="runs-grid" role="img" aria-label="108 squares: 58 graded runs, 41 runs that failed the pre-grading audit, 9 runs with grader errors"></div>
+        <figcaption id="runs-cap">
+          Every run from my <a href="/blog/planner-implementer/">planner–implementer experiment</a>. Only 58 of 108 made it to grading, and how I handled the other 50 shaped the result.
+          <div class="legend">
+            <span><i style="background:var(--pass)"></i>58 graded</span>
+            <span><i style="background:var(--fail)"></i>41 failed audit</span>
+            <span><i style="background:var(--muted)"></i>9 grader errors</span>
           </div>
-          <ul class="facts">
-            <li><span>School</span><span>UC San Diego, Math–CS</span></li>
-            <li><span>Graduating</span><span>June 2027</span></li>
-            <li><span>Languages</span><span>Java, Python, SQL</span></li>
-            <li><span>Tools</span><span>PyTorch, Docker, SWE-bench</span></li>
-            <li><span>Code</span><span><a href="https://github.com/RWyx">github.com/RWyx</a></span></li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="block" id="projects">
-        <h2>Projects</h2>
-
-        <article class="project">
-          <div>
-            <h3>Does a stronger planner make a coding agent better?</h3>
-            <p class="when">Summer 2026 · advised by Professor Kyle Shannon</p>
-            <ul class="tags"><li>SWE-bench Pro</li><li>Docker</li><li>Experiment design</li></ul>
-            <p>I compared single-model and planner–implementer setups of GPT-5.6 Sol and GPT-5.6 Luna on 18 SWE-bench Pro tasks, 108 runs in total. Each run was graded by executing the code in Docker, and I tracked fail-to-pass accuracy, pass-to-pass regression, cost, runtime and rework.</p>
-            <p>The split did not pay off. Luna working alone matched the Sol-based setups at roughly a quarter of the cost.</p>
-            <div class="links"><a href="posts/planner-implementer.html">Read the write-up</a></div>
-          </div>
-          <div>
-            <div class="result"><strong>~¼ the cost</strong><span>Luna alone, same success rate</span></div>
-            <div class="result"><strong>108 runs</strong><span>18 tasks, audited before grading</span></div>
-          </div>
-        </article>
-
-        <article class="project">
-          <div>
-            <h3>Did the agent tell the user the truth?</h3>
-            <p class="when">October 2026</p>
-            <ul class="tags"><li>LLM-as-judge</li><li>Python</li><li>Agent evaluation</li></ul>
-            <p>An evaluation harness for a calendar-scheduling agent. It checks three things for each request: whether the calendar ended up right, whether the agent got there the right way, and whether its reply to the user was true. The suite has 31 scenarios across 6 failure categories, 24 of them my own design, each run 5 times.</p>
-            <p>Rule-based checks passed 95.5% of runs. Adding an LLM judge that reads the reply dropped that to 65.8%: the agent often booked the right meeting and then told the user the wrong time. The judge agreed with 15 of 17 hand labels, and the whole project cost about $2.70 in API calls.</p>
-            <div class="links"><a href="https://github.com/RWyx/QA">View on GitHub</a></div>
-          </div>
-          <div>
-            <div class="result"><strong>95.5% → 65.8%</strong><span>Pass rate once replies are graded</span></div>
-            <div class="result"><strong>101 → 0</strong><span>Misread runs after one prompt fix</span></div>
-          </div>
-        </article>
-      </section>
-
-      <section class="block" id="writing">
-        <h2>Writing</h2>
-        <a class="post-link" href="posts/planner-implementer.html">
-          <time datetime="2026-12">December 2026</time>
-          <h3>Does a stronger planner make a coding agent better? What 108 runs taught me</h3>
-          <p>A planner–implementer experiment on SWE-bench Pro, and why the runs that never reached grading mattered as much as the ones that did.</p>
-        </a>
-      </section>
-
-      <section class="block contact" id="contact">
-        <h2>Get in touch</h2>
-        <p>If you're working on agent evaluation, or you've run a similar comparison and found something different, I'd like to hear about it.</p>
-        <div class="actions">
-          <!-- Add your email: <a class="btn primary" href="mailto:you@example.com">Email me</a> -->
-          <!-- Add LinkedIn: <a class="btn" href="https://www.linkedin.com/in/your-handle">LinkedIn</a> -->
-          <a class="btn primary" href="https://github.com/RWyx">GitHub</a>
-          <a class="btn" href="resume.pdf">Resume</a>
-        </div>
-      </section>
+        </figcaption>
+      </figure>
     </main>
 
     <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
   </div>
-
   <script>
     (function () {
       var grid = document.getElementById('runs-grid');

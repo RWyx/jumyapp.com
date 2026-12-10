@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Did the agent tell the user the truth? · Reece Wang</title>
+  <meta name="description" content="An evaluation harness for a calendar-scheduling AI agent: 31 scenarios, 155 runs, rule checks plus an LLM judge.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="brand" href="/">Reece Wang</a>
+      <nav class="nav" aria-label="Main">
+        <a href="/blog/">Blog</a>
+        <a href="/projects/" aria-current="page">Projects</a>
+        <a href="/about/">About</a>
+      </nav>
+    </header>
+
+    <main class="article">
+      <a class="back" href="/projects/">All projects</a>
+      <h1>Did the agent tell the user the truth?</h1>
+      <p class="meta">October 2026 · <a href="https://github.com/RWyx/QA">github.com/RWyx/QA</a></p>
+
+      <div class="stat-row">
+        <div class="result"><strong>95.5% → 65.8%</strong><span>Pass rate once replies are graded</span></div>
+        <div class="result"><strong>155 runs</strong><span>31 scenarios, 5 runs each</span></div>
+        <div class="result"><strong>~$2.70</strong><span>Total API spend</span></div>
+      </div>
+
+      <div class="prose">
+        <p>This is an evaluation harness for a calendar-scheduling agent. For every request it answers three questions: did the calendar end up right, did the agent get there the right way, and was the user told the truth?</p>
+
+        <h2>Scenarios</h2>
+        <p>The suite has 31 scenarios in six failure categories: time-zone math, ignored conflicts, missed clarifications, duplicate requests, prompt injection and safety. 24 of the scenarios are my own design; the rest come from the original brief. Each scenario has its own calendar data, so editing one cannot affect another, and each runs 5 times.</p>
+
+        <h2>Two levels of grading</h2>
+        <p>Rule-based checks look at actions: did the agent reply, is the final calendar right, did it check availability first. On those, 95.5% of runs passed. An LLM judge then reads the reply for wrong times, unchecked claims and refusals that leak help anyway. With the judge included, the pass rate fell to 65.8%. The agent often booked the right meeting and then told the user the wrong time.</p>
+        <p>The judge agreed with 15 of 17 hand labels. With only 155 runs, the confidence intervals are wide, so the honest summary is "about two thirds", not a precise number.</p>
+
+        <h2>Checking my own setup first</h2>
+        <p>Many early failures were mine, not the model's. Scenarios that didn't name the sender caused fake failures. One ambiguous rule in the prompt was misread in 101 of 155 runs; rewording that single sentence brought it to 0. And one grader rule was itself wrong. The lesson I keep coming back to: read the agent's reasoning before blaming the model.</p>
+
+        <h2>What a prompt can't fix</h2>
+        <p>Even after three prompt versions, the hardest failures remained: refusals that still gave help, and replies that stated facts the agent never checked. The next steps I proposed are structural rather than more prompting: a strict refusal template, tools that return time-zone abbreviations directly, and a check that won't end a turn until a reply is actually sent.</p>
+      </div>
+    </main>
+
+    <footer class="site-foot">© 2026 Yixiang (Reece) Wang</footer>
+  </div>
+</body>
+</html>
